@@ -3,7 +3,7 @@
 Server: mcp-dossier-demo 1.4.0
 Protocol: 2025-11-25
 Surface: 3 tools, 2 resources, 1 prompts
-Generated: 2027-01-01T18:23:18Z by mcp-dossier 0.1.0
+Generated: 2027-01-01T20:02:47Z by mcp-dossier 0.1.1
 
 This file records advertised capabilities. Review signal counts are static prompts for human review,
 not a safety rating. Tool inputs are schemas, not instructions to execute them.

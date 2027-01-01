@@ -37,6 +37,29 @@ or telemetry.
 
 Requires Python 3.10 or newer. Runtime dependencies: none.
 
+### Run without installing
+
+Download the single-file Python application and its published checksums:
+
+```sh
+curl -fLO https://github.com/forrestsweet/mcp-dossier/releases/download/v0.1.1/mcp-dossier-0.1.1.pyz
+curl -fLO https://github.com/forrestsweet/mcp-dossier/releases/download/v0.1.1/SHA256SUMS
+shasum -a 256 -c SHA256SUMS --ignore-missing
+python3 mcp-dossier-0.1.1.pyz --version
+```
+
+Point the command at any stdio or Streamable HTTP server using the examples below.
+Replace `mcp-dossier` in those examples with `python3 mcp-dossier-0.1.1.pyz`.
+
+### Install the wheel
+
+```sh
+python3 -m pip install --user https://github.com/forrestsweet/mcp-dossier/releases/download/v0.1.1/mcp_dossier-0.1.1-py3-none-any.whl
+mcp-dossier --version
+```
+
+### Run from a source checkout
+
 ```sh
 git clone https://github.com/forrestsweet/mcp-dossier.git
 cd mcp-dossier

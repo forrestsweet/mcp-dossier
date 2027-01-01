@@ -28,3 +28,48 @@ jobs:
         run: python -m compileall -q src tests
       - name: Check installed entry point
         run: mcp-dossier --version
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install --disable-pip-version-check build
+          python -m build
+      - name: Build single-file application
+        shell: bash
+        run: |
+          version=$(python -c 'import pathlib, re; text=pathlib.Path("pyproject.toml").read_text(); print(re.search(r"^version = \"([^\"]+)\"", text, re.M).group(1))')
+          stage=$(mktemp -d)
+          mkdir -p "$stage/mcp_dossier"
+          cp src/mcp_dossier/*.py "$stage/mcp_dossier/"
+          python -m zipapp "$stage" -m mcp_dossier.cli:main -p "/usr/bin/env python3" -o "dist/mcp-dossier-${version}.pyz"
+      - name: Smoke-test wheel
+        run: |
+          python -m venv wheel-venv
+          wheel-venv/bin/python -m pip install --disable-pip-version-check --no-deps dist/*.whl
+          wheel-venv/bin/mcp-dossier --version
+      - name: Smoke-test single-file application
+        shell: bash
+        run: |
+          zipapp_path=$(ls dist/mcp-dossier-*.pyz)
+          python "$zipapp_path" --version
+          python "$zipapp_path" probe \
+            --out smoke.html \
+            --manifest smoke.json \
+            --llms smoke.llms.txt \
+            --badge smoke-badge.svg \
+            -- python tests/fake_server.py
+          test -s smoke.html
+          test -s smoke.json
+      - name: Record checksums
+        shell: bash
+        run: cd dist && sha256sum *.whl *.tar.gz *.pyz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-dossier-release-candidates
+          path: dist/

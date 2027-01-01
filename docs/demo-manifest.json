@@ -1,8 +1,8 @@
 {
   "schema": "mcp-dossier/v1",
-  "generatedAt": "2027-01-01T18:23:18Z",
+  "generatedAt": "2027-01-01T20:02:47Z",
   "probe": {
-    "durationMs": 23,
+    "durationMs": 26,
     "requestedProtocolVersion": "2025-11-25",
     "negotiatedProtocolVersion": "2025-11-25",
     "notes": []

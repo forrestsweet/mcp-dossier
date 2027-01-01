@@ -22,6 +22,24 @@ git diff --check
 If you change the bundled demo server or renderer output, regenerate the artifacts under
 `docs/` with the command in the README and inspect them at desktop and mobile widths.
 
+Build and verify release artifacts with Python 3.11 or newer:
+
+```sh
+python3 -m pip install build
+python3 -m build
+stage=$(mktemp -d)
+mkdir -p "$stage/mcp_dossier"
+cp src/mcp_dossier/*.py "$stage/mcp_dossier/"
+python3 -m zipapp "$stage" -m mcp_dossier.cli:main -p "/usr/bin/env python3" \
+  -o dist/mcp-dossier-0.1.1.pyz
+cd dist
+shasum -a 256 *.whl *.tar.gz *.pyz > SHA256SUMS
+```
+
+The tag and release version must match the version in both `pyproject.toml` and
+`src/mcp_dossier/__init__.py`. The `test` workflow also builds, installs, and smoke-tests
+the wheel and zip application without publishing them.
+
 ## Compatibility
 
 - Python 3.10 and newer.

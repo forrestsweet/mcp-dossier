@@ -4,6 +4,21 @@ All notable changes to MCP Dossier are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and releases use semantic
 versioning.
 
+## [0.1.1] - 2027-01-02
+
+### Added
+
+- Published wheel, source distribution, and single-file Python zip application release
+  artifacts with a `SHA256SUMS` file.
+- Added a no-install Quick start for the zip application and a direct wheel install path.
+- Added continuous integration for building and smoke-testing release artifacts.
+
+### Transparency
+
+- Release packaging, documentation, and validation were prepared with disclosed OpenAI
+  Codex assistance. The probe, redaction, and rendering behavior is unchanged from
+  `0.1.0`.
+
 ## [0.1.0] - 2027-01-02
 
 ### Added
