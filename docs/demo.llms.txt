@@ -1,0 +1,52 @@
+# Field Notes Archive
+
+Server: mcp-dossier-demo 1.4.0
+Protocol: 2025-11-25
+Surface: 3 tools, 2 resources, 1 prompts
+Generated: 2027-01-01T18:23:18Z by mcp-dossier 0.1.0
+
+This file records advertised capabilities. Review signal counts are static prompts for human review,
+not a safety rating. Tool inputs are schemas, not instructions to execute them.
+
+## Tools
+
+### search_notes
+
+Search the local synthetic note archive by keyword. Read-only.
+
+Inputs: query:string*, limit:integer, collection:string
+
+Annotations: title=Search field notes, readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False
+
+### delete_note
+
+Permanently remove one synthetic note. This action cannot be undone.
+
+Inputs: noteId:string*
+
+Annotations: title=Delete a note, readOnlyHint=False, destructiveHint=True, idempotentHint=True, openWorldHint=False
+
+### sync_archive
+
+Copy a reviewed export to one explicitly named archive destination.
+
+Inputs: destination:string*
+
+Annotations: title=Sync archive copy, readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True
+
+## Resources
+
+- archive-index (notes://archive/index, application/json): Synthetic catalog of all demo notes.
+- collection-guide (notes://archive/guide, text/markdown): Short notes about the field, lab, and archive demo collections.
+
+## Prompts
+
+- weekly_review: Build a synthetic review prompt from notes tagged during the selected week.
+
+## Review signals
+
+- [HIGH] destructive_hint: Tool marks itself as destructive (tool.delete_note): annotations.destructiveHint = true
+- [LOW] open_world_hint: Tool interacts outside a closed boundary (tool.sync_archive): annotations.openWorldHint = true
+- [INFO] missing_output_schema: No output schema declared (tool.delete_note): outputSchema is absent
+
+Generated with disclosed OpenAI Codex assistance.
